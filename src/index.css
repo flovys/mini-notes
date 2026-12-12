@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette Tokens (from design.md) */
+  --color-primary: #F5F0E8;
+  --color-secondary: #C9A84C;
+  --color-tertiary: #333333;
+  --color-neutral: #FFFFFF;
+  --color-surface: #8B8680;
+  --color-accent: #1A1A1A;
+
+  /* Typography Tokens (from design.md) */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-hero: clamp(2.5rem, 5vw, 4rem);
+  --text-h1: 2.25rem;
+  --text-h2: 1.5rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label-caps: 0.75rem;
+
+  /* Border Radius Scale (from design.md) */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Shadows & Elevation (from design.md) */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.09);
+
+  /* Z-index Contract (from design.md) */
+  --z-base: 0;
+  --z-sticky-nav: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 500;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-accent);
+    background-color: var(--color-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-primary);
+    color: var(--color-tertiary);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-accent);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Entry & Skeleton Motion (transform & opacity only, ease-out) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 420ms ease-out both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(139, 134, 128, 0.14) 25%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(139, 134, 128, 0.14) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
