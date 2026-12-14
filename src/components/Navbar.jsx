@@ -11,7 +11,11 @@ export default function Navbar({
   onSearchChange,
   selectedCategory = 'Semua',
   onCategoryChange,
+  onBrandClick,
+  categories = NOTE_CATEGORIES,
 }) {
+  const categoryList =
+    Array.isArray(categories) && categories.length > 0 ? categories : NOTE_CATEGORIES;
   return (
     <header className="sticky top-0 z-[100] border-b border-surface/25 bg-primary/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-6 py-4 md:flex-row md:items-center md:justify-between md:gap-6">
@@ -19,6 +23,7 @@ export default function Navbar({
         <div className="flex items-center justify-between gap-4">
           <a
             href="#top"
+            onClick={() => onBrandClick?.()}
             className="group inline-flex items-center gap-3 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-primary"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-sm border border-secondary/50 bg-neutral text-accent shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
@@ -69,7 +74,7 @@ export default function Navbar({
 
           {/* Filter Kategori */}
           <nav aria-label="Filter kategori catatan" className="flex flex-wrap items-center gap-2">
-            {NOTE_CATEGORIES.map((category) => {
+            {categoryList.map((category) => {
               const isActive = selectedCategory === category;
               return (
                 <button

@@ -68,6 +68,15 @@
 }
 
 /* Entry & Skeleton Motion (transform & opacity only, ease-out) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -86,6 +95,10 @@
   100% {
     background-position: 200% 0;
   }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out both;
 }
 
 .animate-fade-up {
